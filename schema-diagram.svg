@@ -1,0 +1,104 @@
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b7d9a"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" fill="#f7f9fb"/>
+
+  <!-- Title -->
+  <text x="500" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2d3d">Zepto SQL Analysis — Pipeline &amp; Schema</text>
+  <text x="500" y="64" text-anchor="middle" font-size="13" fill="#6b7c93">Raw catalog export → cleaned, analysis-ready table</text>
+
+  <!-- Pipeline row -->
+  <g font-size="13">
+    <!-- Step 1 -->
+    <rect x="40" y="100" width="180" height="64" rx="10" fill="#e8eef3" stroke="#c3d3e0"/>
+    <text x="130" y="126" text-anchor="middle" font-weight="700" fill="#1f2d3d">01_schema_and_setup</text>
+    <text x="130" y="146" text-anchor="middle" fill="#5c6b7c">Create table + import CSV</text>
+
+    <line x1="220" y1="132" x2="256" y2="132" stroke="#5b7d9a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="258" y="100" width="180" height="64" rx="10" fill="#e8eef3" stroke="#c3d3e0"/>
+    <text x="348" y="126" text-anchor="middle" font-weight="700" fill="#1f2d3d">02_data_exploration</text>
+    <text x="348" y="146" text-anchor="middle" fill="#5c6b7c">Nulls, dupes, distributions</text>
+
+    <line x1="438" y1="132" x2="474" y2="132" stroke="#5b7d9a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <rect x="476" y="100" width="180" height="64" rx="10" fill="#e8eef3" stroke="#c3d3e0"/>
+    <text x="566" y="126" text-anchor="middle" font-weight="700" fill="#1f2d3d">03_data_cleaning</text>
+    <text x="566" y="146" text-anchor="middle" fill="#5c6b7c">Fix invalid rows, unit convert</text>
+
+    <line x1="656" y1="132" x2="692" y2="132" stroke="#5b7d9a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- Step 4 -->
+    <rect x="694" y="100" width="220" height="64" rx="10" fill="#dcebe4" stroke="#a9cdb9"/>
+    <text x="804" y="126" text-anchor="middle" font-weight="700" fill="#1f4d34">04_business_analysis</text>
+    <text x="804" y="146" text-anchor="middle" fill="#3c6b52">CTEs, window functions, insights</text>
+  </g>
+
+  <!-- Arrow down to table -->
+  <line x1="500" y1="164" x2="500" y2="200" stroke="#5b7d9a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Table schema box -->
+  <g>
+    <rect x="220" y="206" width="560" height="380" rx="12" fill="#ffffff" stroke="#c3d3e0" stroke-width="1.5"/>
+    <rect x="220" y="206" width="560" height="42" rx="12" fill="#1f2d3d"/>
+    <rect x="220" y="228" width="560" height="20" fill="#1f2d3d"/>
+    <text x="500" y="233" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">TABLE: zepto</text>
+
+    <!-- Column rows -->
+    <g font-size="13" fill="#2b3a4a">
+      <!-- header -->
+      <text x="242" y="272" font-weight="700" fill="#5c6b7c">COLUMN</text>
+      <text x="500" y="272" font-weight="700" fill="#5c6b7c">TYPE</text>
+      <text x="650" y="272" font-weight="700" fill="#5c6b7c">NOTES</text>
+      <line x1="240" y1="282" x2="760" y2="282" stroke="#e3e9ee"/>
+
+      <text x="242" y="306" font-weight="700">sku_id</text>
+      <text x="500" y="306">SERIAL PK</text>
+      <text x="650" y="306" fill="#6b7c93">Unique row id</text>
+
+      <text x="242" y="332">category</text>
+      <text x="500" y="332">VARCHAR(120)</text>
+      <text x="650" y="332" fill="#6b7c93">14 distinct values</text>
+
+      <text x="242" y="358">name</text>
+      <text x="500" y="358">VARCHAR(150) NOT NULL</text>
+      <text x="650" y="358" fill="#6b7c93">Product name</text>
+
+      <text x="242" y="384">mrp</text>
+      <text x="500" y="384">NUMERIC(8,2)</text>
+      <text x="650" y="384" fill="#6b7c93">Converted to ₹</text>
+
+      <text x="242" y="410">discountPercent</text>
+      <text x="500" y="410">NUMERIC(5,2)</text>
+      <text x="650" y="410" fill="#6b7c93">% off MRP</text>
+
+      <text x="242" y="436">availableQuantity</text>
+      <text x="500" y="436">INTEGER</text>
+      <text x="650" y="436" fill="#6b7c93">Units in stock</text>
+
+      <text x="242" y="462">discountedSellingPrice</text>
+      <text x="500" y="462">NUMERIC(8,2)</text>
+      <text x="650" y="462" fill="#6b7c93">Final ₹ price</text>
+
+      <text x="242" y="488">weightInGms</text>
+      <text x="500" y="488">INTEGER</text>
+      <text x="650" y="488" fill="#6b7c93">Product weight</text>
+
+      <text x="242" y="514">outOfStock</text>
+      <text x="500" y="514">BOOLEAN</text>
+      <text x="650" y="514" fill="#6b7c93">Stock status flag</text>
+
+      <text x="242" y="540">quantity</text>
+      <text x="500" y="540">INTEGER</text>
+      <text x="650" y="540" fill="#6b7c93">Pack/unit count</text>
+    </g>
+  </g>
+
+  <text x="500" y="610" text-anchor="middle" font-size="12" fill="#8a97a6">3,732 raw rows · 3,731 after cleaning · 14 categories</text>
+</svg>
